@@ -1,0 +1,27 @@
+
+ RUN  v3.2.4 quickorder
+
+ ✓ tests/regras.test.js > regras de negócio > R4 - premium com BLACK20 aplica só o maior desconto 1ms
+ ✓ tests/regras.test.js > regras de negócio > R1 - lista vazia: erro claro e nenhum registro 1ms
+ ✓ tests/regras.test.js > regras de negócio > R1 - itens ausentes: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R2 - preço zero: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R2 - preço negativo: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R2 - quantidade zero: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R2 - quantidade negativa: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R7 - preço como texto: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R7 - item nulo: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R7 - cliente vazio: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R7 - tipo de cliente desconhecido: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R7 - entrega não booleana: erro claro e nenhum registro 0ms
+ ✓ tests/regras.test.js > regras de negócio > R6 - arredonda 11,005 para 11,01 0ms
+ ✓ tests/regras.test.js > regras de negócio > estado: alterar a lista retornada não altera o registro 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > pedido comum com frete padrão: 100 + 10 2ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R3 - premium: 100 - 10% + 10 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R4 - cupom BLACK20: 100 - 20% + 10 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R5 - frete expresso: 100 + 25 0ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  00:08:53
+   Duration  517ms (transform 56ms, setup 0ms, collect 55ms, tests 11ms, environment 0ms, prepare 180ms)
+

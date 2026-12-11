@@ -1,0 +1,166 @@
+
+ RUN  v3.2.4 quickorder
+
+ × tests/regras.test.js > regras de negócio > R4 - premium com BLACK20 aplica só o maior desconto 8ms
+   → expected 82 to be 90 // Object.is equality
+ × tests/regras.test.js > regras de negócio > R1 - lista vazia: erro claro e nenhum registro 2ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R1 - itens ausentes: erro claro e nenhum registro 1ms
+   → expected [Function] to throw error matching /Pedido inválido/ but got 'Cannot read properties of undefined (…'
+ × tests/regras.test.js > regras de negócio > R2 - preço zero: erro claro e nenhum registro 1ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R2 - preço negativo: erro claro e nenhum registro 1ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R2 - quantidade zero: erro claro e nenhum registro 0ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R2 - quantidade negativa: erro claro e nenhum registro 0ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R7 - preço como texto: erro claro e nenhum registro 0ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R7 - item nulo: erro claro e nenhum registro 1ms
+   → expected [Function] to throw error matching /Pedido inválido/ but got 'Cannot read properties of null (readi…'
+ × tests/regras.test.js > regras de negócio > R7 - cliente vazio: erro claro e nenhum registro 0ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R7 - tipo de cliente desconhecido: erro claro e nenhum registro 0ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R7 - entrega não booleana: erro claro e nenhum registro 0ms
+   → expected [Function] to throw an error
+ × tests/regras.test.js > regras de negócio > R6 - arredonda 11,005 para 11,01 0ms
+   → expected 11 to be 11.01 // Object.is equality
+ × tests/regras.test.js > regras de negócio > estado: alterar a lista retornada não altera o registro 1ms
+   → expected [ { cliente: 'Ana', …(5) }, {} ] to have a length of 1 but got 2
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > pedido comum com frete padrão: 100 + 10 1ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R3 - premium: 100 - 10% + 10 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R4 - cupom BLACK20: 100 - 20% + 10 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R5 - frete expresso: 100 + 25 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/regras.test.js > regras de negócio > R4 - premium com BLACK20 aplica só o maior desconto
+AssertionError: expected 82 to be 90 // Object.is equality
+
+- Expected
++ Received
+
+- 90
++ 82
+
+ ❯ tests/regras.test.js:10:74
+      8| 
+      9|   it('R4 - premium com BLACK20 aplica só o maior desconto', () => {
+     10|     expect(criarPedido('Ana', 'premium', itens, 'BLACK20', false).tota…
+       |                                                                          ^
+     11|   });
+     12| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  tests/regras.test.js > regras de negócio > R1 - lista vazia: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R2 - preço zero: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R2 - preço negativo: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R2 - quantidade zero: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R2 - quantidade negativa: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R7 - preço como texto: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R7 - cliente vazio: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R7 - tipo de cliente desconhecido: erro claro e nenhum registro
+ FAIL  tests/regras.test.js > regras de negócio > R7 - entrega não booleana: erro claro e nenhum registro
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ tests/regras.test.js:26:69
+     24|     ['R7 - entrega não booleana', 'Ana', 'comum', itens, 'nao'],
+     25|   ])('%s: erro claro e nenhum registro', (_, cliente, tipo, lista, exp…
+     26|     expect(() => criarPedido(cliente, tipo, lista, null, expresso)).to…
+       |                                                                     ^
+     27|     expect(listarPedidos()).toHaveLength(0);
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/regras.test.js > regras de negócio > R1 - itens ausentes: erro claro e nenhum registro
+AssertionError: expected [Function] to throw error matching /Pedido inválido/ but got 'Cannot read properties of undefined (…'
+
+- Expected: 
+/Pedido inválido/
+
++ Received: 
+"Cannot read properties of undefined (reading 'length')"
+
+ ❯ tests/regras.test.js:26:69
+     24|     ['R7 - entrega não booleana', 'Ana', 'comum', itens, 'nao'],
+     25|   ])('%s: erro claro e nenhum registro', (_, cliente, tipo, lista, exp…
+     26|     expect(() => criarPedido(cliente, tipo, lista, null, expresso)).to…
+       |                                                                     ^
+     27|     expect(listarPedidos()).toHaveLength(0);
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/regras.test.js > regras de negócio > R7 - item nulo: erro claro e nenhum registro
+AssertionError: expected [Function] to throw error matching /Pedido inválido/ but got 'Cannot read properties of null (readi…'
+
+- Expected: 
+/Pedido inválido/
+
++ Received: 
+"Cannot read properties of null (reading 'preco')"
+
+ ❯ tests/regras.test.js:26:69
+     24|     ['R7 - entrega não booleana', 'Ana', 'comum', itens, 'nao'],
+     25|   ])('%s: erro claro e nenhum registro', (_, cliente, tipo, lista, exp…
+     26|     expect(() => criarPedido(cliente, tipo, lista, null, expresso)).to…
+       |                                                                     ^
+     27|     expect(listarPedidos()).toHaveLength(0);
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/regras.test.js > regras de negócio > R6 - arredonda 11,005 para 11,01
+AssertionError: expected 11 to be 11.01 // Object.is equality
+
+- Expected
++ Received
+
+- 11.01
++ 11
+
+ ❯ tests/regras.test.js:31:95
+     29| 
+     30|   it('R6 - arredonda 11,005 para 11,01', () => {
+     31|     expect(criarPedido('Ana', 'comum', [{ preco: 1.005, quantidade: 1 …
+       |                                                                                               ^
+     32|   });
+     33| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/regras.test.js > regras de negócio > estado: alterar a lista retornada não altera o registro
+AssertionError: expected [ { cliente: 'Ana', …(5) }, {} ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/regras.test.js:39:29
+     37|     copia[0].total = 0;
+     38|     copia.push({});
+     39|     expect(listarPedidos()).toHaveLength(1);
+       |                             ^
+     40|     expect(listarPedidos()[0].total).toBe(110);
+     41|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  14 failed | 4 passed (18)
+   Start at  00:08:51
+   Duration  516ms (transform 36ms, setup 0ms, collect 35ms, tests 21ms, environment 3ms, prepare 163ms)
+
