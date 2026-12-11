@@ -14,7 +14,7 @@ export function criarPedido(cliente, tipoCliente, itens, cupom, expresso) {
   if (expresso) total = total + 25;
   else total = total + 10;
   const pedido = { cliente, tipoCliente, itens, cupom,
-    expresso, total: Number(total.toFixed(2)) };
+    expresso, total: Math.round(Number((total * 100).toFixed(6))) / 100 };
   pedidos.push(pedido);
   return { sucesso: true, total: pedido.total };
 }
