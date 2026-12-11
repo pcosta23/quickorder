@@ -8,8 +8,9 @@ export function criarPedido(cliente, tipoCliente, itens, cupom, expresso) {
   for (let i = 0; i < itens.length; i++) {
     total = total + itens[i].preco * itens[i].quantidade;
   }
-  if (tipoCliente === 'premium') total = total - total * 0.10;
-  if (cupom === 'BLACK20') total = total - total * 0.20;
+  const descontoCliente = tipoCliente === 'premium' ? 0.10 : 0;
+  const descontoCupom = cupom === 'BLACK20' ? 0.20 : 0;
+  total = total - total * Math.max(descontoCliente, descontoCupom);
   if (expresso) total = total + 25;
   else total = total + 10;
   const pedido = { cliente, tipoCliente, itens, cupom,
