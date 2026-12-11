@@ -1,0 +1,13 @@
+
+ RUN  v3.2.4 quickorder
+
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > pedido comum com frete padrão: 100 + 10 1ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R3 - premium: 100 - 10% + 10 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R4 - cupom BLACK20: 100 - 20% + 10 0ms
+ ✓ tests/caracterizacao.test.js > comportamentos válidos preservados > R5 - frete expresso: 100 + 25 0ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:08:50
+   Duration  260ms (transform 37ms, setup 0ms, collect 20ms, tests 3ms, environment 0ms, prepare 93ms)
+
