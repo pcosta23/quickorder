@@ -22,4 +22,4 @@ O projeto-base foi montado a partir do trecho legado do enunciado (página 4).
 
 ## Integrantes
 - Pedro Henrique Barbosa Pires da Costa
-- (preencher integrante 2)
+
